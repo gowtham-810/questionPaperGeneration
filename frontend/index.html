@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question Paper Generator | AI-Powered Exam Builder</title>
+    <meta name="description" content="AI-powered question paper generator for college faculty. Generate MCQs, short and long answer questions with Bloom's Taxonomy classification.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-brand">
+            <div class="nav-logo"><i class="fas fa-graduation-cap"></i></div>
+            <div>
+                <h1 class="nav-title">QGen AI</h1>
+                <p class="nav-subtitle">Question Paper Generator</p>
+            </div>
+        </div>
+        <div class="nav-status">
+            <div class="status-dot" id="statusDot"></div>
+            <span id="statusText">Connecting...</span>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <!-- Upload Section -->
+            <div class="sidebar-section">
+                <div class="section-header"><i class="fas fa-cloud-upload-alt"></i><span>Upload Syllabus</span></div>
+                <div class="upload-zone" id="uploadZone">
+                    <input type="file" id="pdfInput" accept=".pdf" hidden>
+                    <div class="upload-icon"><i class="fas fa-file-pdf"></i></div>
+                    <p class="upload-text">Drop PDF here or <span class="upload-link">browse</span></p>
+                    <p class="upload-hint">Supports .pdf files up to 50MB</p>
+                </div>
+                <div class="upload-progress" id="uploadProgress" style="display:none;">
+                    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+                    <p class="progress-text" id="progressText">Uploading...</p>
+                </div>
+                <div class="upload-success" id="uploadSuccess" style="display:none;">
+                    <i class="fas fa-check-circle"></i>
+                    <span id="uploadFileName">syllabus.pdf</span>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="sidebar-section">
+                <div class="section-header"><i class="fas fa-chart-bar"></i><span>Knowledge Base</span></div>
+                <div class="stat-card">
+                    <div class="stat-value" id="docCount">0</div>
+                    <div class="stat-label">Chunks Indexed</div>
+                </div>
+            </div>
+
+            <!-- Bloom's Taxonomy -->
+            <div class="sidebar-section">
+                <div class="section-header"><i class="fas fa-brain"></i><span>Bloom's Taxonomy</span></div>
+                <div class="bloom-levels">
+                    <div class="bloom-pill bloom-create">Create</div>
+                    <div class="bloom-pill bloom-evaluate">Evaluate</div>
+                    <div class="bloom-pill bloom-analyze">Analyze</div>
+                    <div class="bloom-pill bloom-apply">Apply</div>
+                    <div class="bloom-pill bloom-understand">Understand</div>
+                    <div class="bloom-pill bloom-remember">Remember</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <!-- Tab Navigation -->
+            <div class="tab-nav">
+                <button class="tab-btn active" data-tab="generator" id="tabGenerator">
+                    <i class="fas fa-file-alt"></i> Paper Generator
+                </button>
+                <button class="tab-btn" data-tab="chat" id="tabChat">
+                    <i class="fas fa-comments"></i> AI Assistant
+                </button>
+            </div>
+
+            <!-- Generator Tab -->
+            <div class="tab-content active" id="generatorTab">
+                <div class="generator-grid">
+                    <!-- Config Panel -->
+                    <div class="config-panel glass-card">
+                        <h2 class="panel-title"><i class="fas fa-cogs"></i> Exam Configuration</h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>University Name</label>
+                                <input type="text" id="universityName" value="Anna University" placeholder="University Name">
+                            </div>
+                            <div class="form-group">
+                                <label>Department</label>
+                                <input type="text" id="department" value="Computer Science & Engineering" placeholder="Department">
+                            </div>
+                            <div class="form-group">
+                                <label>Subject</label>
+                                <input type="text" id="subject" value="Data Structures" placeholder="Subject Name">
+                            </div>
+                            <div class="form-group">
+                                <label>Semester</label>
+                                <select id="semester">
+                                    <option value="I">Semester I</option><option value="II">Semester II</option>
+                                    <option value="III">Semester III</option><option value="IV" selected>Semester IV</option>
+                                    <option value="V">Semester V</option><option value="VI">Semester VI</option>
+                                    <option value="VII">Semester VII</option><option value="VIII">Semester VIII</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Exam Type</label>
+                                <select id="examType">
+                                    <option value="End Semester Examination">End Semester</option>
+                                    <option value="Internal Assessment">Internal Assessment</option>
+                                    <option value="Mid Semester Examination">Mid Semester</option>
+                                    <option value="Model Examination">Model Exam</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Duration</label>
+                                <select id="duration">
+                                    <option value="1 Hour">1 Hour</option>
+                                    <option value="1.5 Hours">1.5 Hours</option>
+                                    <option value="2 Hours">2 Hours</option>
+                                    <option value="3 Hours" selected>3 Hours</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Difficulty</label>
+                                <select id="difficulty">
+                                    <option value="Easy">Easy</option>
+                                    <option value="Medium" selected>Medium</option>
+                                    <option value="Hard">Hard</option>
+                                    <option value="Mixed">Mixed</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Topic Focus (Optional)</label>
+                                <input type="text" id="topicFocus" placeholder="e.g. Trees, Sorting...">
+                            </div>
+                        </div>
+
+                        <!-- Question Distribution -->
+                        <h3 class="sub-title"><i class="fas fa-th-list"></i> Question Distribution</h3>
+                        <div class="distribution-grid">
+                            <div class="dist-card">
+                                <div class="dist-icon mcq-icon"><i class="fas fa-list-ul"></i></div>
+                                <label>MCQs <span class="mark-badge">1 mark</span></label>
+                                <input type="number" id="numMcq" value="10" min="0" max="50">
+                            </div>
+                            <div class="dist-card">
+                                <div class="dist-icon short-icon"><i class="fas fa-pen"></i></div>
+                                <label>Short Answers <span class="mark-badge">2 marks</span></label>
+                                <input type="number" id="numShort" value="5" min="0" max="30">
+                            </div>
+                            <div class="dist-card">
+                                <div class="dist-icon long-icon"><i class="fas fa-file-signature"></i></div>
+                                <label>Long Answers <span class="mark-badge">10 marks</span></label>
+                                <input type="number" id="numLong" value="3" min="0" max="15">
+                            </div>
+                        </div>
+                        <div class="total-marks-display">
+                            Total Marks: <span id="totalMarksDisplay">50</span>
+                        </div>
+
+                        <!-- Bloom's Selection -->
+                        <h3 class="sub-title"><i class="fas fa-layer-group"></i> Bloom's Levels</h3>
+                        <div class="bloom-checks">
+                            <label class="bloom-check"><input type="checkbox" value="Remember" checked><span class="checkmark bloom-remember-bg"></span>Remember</label>
+                            <label class="bloom-check"><input type="checkbox" value="Understand" checked><span class="checkmark bloom-understand-bg"></span>Understand</label>
+                            <label class="bloom-check"><input type="checkbox" value="Apply" checked><span class="checkmark bloom-apply-bg"></span>Apply</label>
+                            <label class="bloom-check"><input type="checkbox" value="Analyze" checked><span class="checkmark bloom-analyze-bg"></span>Analyze</label>
+                            <label class="bloom-check"><input type="checkbox" value="Evaluate"><span class="checkmark bloom-evaluate-bg"></span>Evaluate</label>
+                            <label class="bloom-check"><input type="checkbox" value="Create"><span class="checkmark bloom-create-bg"></span>Create</label>
+                        </div>
+
+                        <button class="generate-btn" id="generateBtn" onclick="generatePaper()">
+                            <i class="fas fa-magic"></i> Generate Question Paper
+                        </button>
+                    </div>
+
+                    <!-- Output Panel -->
+                    <div class="output-panel glass-card">
+                        <div class="output-header">
+                            <h2 class="panel-title"><i class="fas fa-file-alt"></i> Generated Paper</h2>
+                            <div class="output-actions">
+                                <button class="action-btn" onclick="printPaper()" title="Print"><i class="fas fa-print"></i></button>
+                                <button class="action-btn" onclick="downloadPaper()" title="Download"><i class="fas fa-download"></i></button>
+                            </div>
+                        </div>
+                        <div class="output-content" id="outputContent">
+                            <div class="empty-state">
+                                <div class="empty-icon"><i class="fas fa-wand-magic-sparkles"></i></div>
+                                <h3>Ready to Generate</h3>
+                                <p>Upload a syllabus PDF and configure your exam settings, then click "Generate Question Paper"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Tab -->
+            <div class="tab-content" id="chatTab">
+                <div class="chat-container glass-card">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="chat-message bot-message">
+                            <div class="message-avatar"><i class="fas fa-robot"></i></div>
+                            <div class="message-bubble">
+                                <p>Hello! I'm your AI academic assistant. I can help you with:</p>
+                                <ul>
+                                    <li>📝 Discussing syllabus topics</li>
+                                    <li>❓ Suggesting question patterns</li>
+                                    <li>📊 Bloom's taxonomy classification</li>
+                                    <li>🎯 Exam preparation strategies</li>
+                                </ul>
+                                <p>Upload a syllabus and ask me anything!</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chatInput" placeholder="Ask about syllabus, question types, Bloom's levels..." onkeypress="if(event.key==='Enter')sendChat()">
+                        <button class="send-btn" onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display:none;">
+        <div class="loader-card">
+            <div class="loader-spinner"></div>
+            <h3 id="loadingTitle">Generating Questions...</h3>
+            <p id="loadingText">Llama-3 is crafting your exam paper with RAG context</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
